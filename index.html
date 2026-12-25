@@ -673,10 +673,10 @@
       <p class="sub">ভাইয়ের বন্ধন, সাহসের শক্তি, স্বপ্নের উড়ান!</p>
       <div class="hero-slider" aria-label="জায়ান ও আয়ানের সুপারহিরো ছবি">
         <img class="hero-art active"
-          src="/images/jayan-ayna-hero-1.jpg"
+          src="./images/jayan-ayna-hero-1.jpg"
           alt="জায়ান ও আয়ানের সুপারহিরো ওয়েবসাইটের বিশেষ পোস্টার">
         <img class="hero-art"
-          src="/images/jayan-ayna-hero.jpg"
+          src="./images/jayan-ayna-hero.jpg"
           alt="জায়ান ও আয়ান ড্রাগন বল সুপারহিরো পোস্টারে">
         <button class="hero-slide-arrow prev" type="button" aria-label="আগের হিরো ছবি">‹</button>
         <button class="hero-slide-arrow next" type="button" aria-label="পরের হিরো ছবি">›</button>
@@ -710,7 +710,7 @@
       </article>
       <article class="person">
         <img
-          src="/images/jayan-a.png"
+          src="./images/jayan-a.png"
           alt="জায়ানের আয়ানের ছবি">
         <h3>জায়ান আয়ান</h3>
         <p>সুপারহিরো</p>
@@ -745,19 +745,19 @@
       <button class="carousel-arrow prev" type="button" aria-label="আগের ছবি">‹</button>
       <div class="carousel-track" tabindex="0" aria-label="সুপারহিরো ছবির গ্যালারি">
         <figure class="carousel-card">
-          <img src="/images/carousel-img/jayan-ayan-1.jpg"
+          <img src="./images/carousel-img/jayan-ayan-1.jpg"
             alt="জায়ান ও আয়ান আগুন ও বিদ্যুতের শক্তি নিয়ে">
         </figure>
         <figure class="carousel-card">
-          <img src="/images/carousel-img/jayan-ayan-1.png"
+          <img src="./images/carousel-img/jayan-ayan-1.png"
             alt="জায়ান ও আয়ান একসঙ্গে শক্তি দেখাচ্ছে">
         </figure>
         <figure class="carousel-card">
-          <img src="/images/carousel-img/jayan-ayan-3.png"
+          <img src="./images/carousel-img/jayan-ayan-3.png"
             alt="জায়ান ও আয়ান সুপারহিরো সাজে">
         </figure>
         <figure class="carousel-card">
-          <img src="/images/carousel-img/jayan-ayan.png"
+          <img src="./images/carousel-img/jayan-ayan.png"
             alt="জায়ান ও আয়ান হাসি মুখে">
         </figure>
       <button class="carousel-arrow next" type="button" aria-label="পরের ছবি">›</button>
@@ -775,136 +775,12 @@
   </dialog>
 
   <footer>
-    <img class="footer-image" src="/images/footer-image-brothers.png"
+    <img class="footer-image" src="./images/footer-image-brothers.png"
       alt="জায়ান ও আয়ান - ভাইয়ের বন্ধন, সাহসের শক্তি, আজার স্বপ্নের উড়ান">
     জায়ান ও আয়ান • আমাদের ছোট্ট সুপারহিরো জগৎ
   </footer>
 
-  <script>
-    const galleryPhotos = [...document.querySelectorAll("#gallery .person img")];
-    const galleryLightbox = document.querySelector("#gallery-lightbox");
-    const galleryLightboxImage = galleryLightbox.querySelector(".lightbox-image");
-    const galleryLightboxCaption = galleryLightbox.querySelector(".lightbox-caption");
-    const galleryClose = galleryLightbox.querySelector(".lightbox-close");
-    const galleryPrev = galleryLightbox.querySelector(".lightbox-control.prev");
-    const galleryNext = galleryLightbox.querySelector(".lightbox-control.next");
-    let galleryPhotoIndex = 0;
-
-    function showGalleryPhoto(index) {
-      galleryPhotoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
-      const photo = galleryPhotos[galleryPhotoIndex];
-      galleryLightboxImage.src = photo.src;
-      galleryLightboxImage.alt = photo.alt;
-      galleryLightboxCaption.textContent = photo.alt;
-    }
-
-    function openGalleryPhoto(index) {
-      showGalleryPhoto(index);
-      galleryLightbox.showModal();
-    }
-
-    galleryPhotos.forEach((photo, index) => {
-      photo.tabIndex = 0;
-      photo.setAttribute("role", "button");
-      photo.setAttribute("aria-label", `${photo.alt} বড় করে দেখুন`);
-      photo.addEventListener("click", () => openGalleryPhoto(index));
-      photo.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openGalleryPhoto(index);
-        }
-      });
-    });
-
-    galleryClose.addEventListener("click", () => galleryLightbox.close());
-    galleryPrev.addEventListener("click", () => showGalleryPhoto(galleryPhotoIndex - 1));
-    galleryNext.addEventListener("click", () => showGalleryPhoto(galleryPhotoIndex + 1));
-    galleryLightbox.addEventListener("click", event => {
-      if (event.target === galleryLightbox) galleryLightbox.close();
-    });
-    galleryLightbox.addEventListener("keydown", event => {
-      if (event.key === "ArrowLeft") showGalleryPhoto(galleryPhotoIndex - 1);
-      if (event.key === "ArrowRight") showGalleryPhoto(galleryPhotoIndex + 1);
-    });
-
-    const heroSlides = [...document.querySelectorAll(".hero-art")];
-    const heroDots = [...document.querySelectorAll(".hero-slide-dot")];
-    const heroPrev = document.querySelector(".hero-slide-arrow.prev");
-    const heroNext = document.querySelector(".hero-slide-arrow.next");
-    let heroSlideIndex = 0;
-    let heroTimer;
-
-    function showHeroSlide(index) {
-      heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
-      heroSlides.forEach((slide, i) => slide.classList.toggle("active", i === heroSlideIndex));
-      heroDots.forEach((dot, i) => dot.classList.toggle("active", i === heroSlideIndex));
-    }
-
-    function restartHeroTimer() {
-      clearInterval(heroTimer);
-      heroTimer = setInterval(() => showHeroSlide(heroSlideIndex + 1), 5000);
-    }
-
-    heroPrev.addEventListener("click", () => {
-      showHeroSlide(heroSlideIndex - 1);
-      restartHeroTimer();
-    });
-    heroNext.addEventListener("click", () => {
-      showHeroSlide(heroSlideIndex + 1);
-      restartHeroTimer();
-    });
-    heroDots.forEach((dot, index) => dot.addEventListener("click", () => {
-      showHeroSlide(index);
-      restartHeroTimer();
-    }));
-    restartHeroTimer();
-
-    const carouselTrack = document.querySelector(".carousel-track");
-    const carouselPrev = document.querySelector(".carousel-arrow.prev");
-    const carouselNext = document.querySelector(".carousel-arrow.next");
-    let carouselTimer;
-
-    function updateCarouselButtons() {
-      const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
-      carouselPrev.disabled = carouselTrack.scrollLeft <= 1;
-      carouselNext.disabled = carouselTrack.scrollLeft >= maxScroll - 1;
-    }
-
-    function moveCarousel(direction, allowLoop = false) {
-      const card = carouselTrack.querySelector(".carousel-card");
-      const gap = parseFloat(getComputedStyle(carouselTrack).gap) || 0;
-      const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
-      const isAtEnd = carouselTrack.scrollLeft >= maxScroll - 1;
-
-      if (allowLoop && direction > 0 && isAtEnd) {
-        carouselTrack.scrollTo({ left: 0, behavior: "smooth" });
-        return;
-      }
-
-      carouselTrack.scrollBy({
-        left: direction * (card.getBoundingClientRect().width + gap),
-        behavior: "smooth"
-      });
-    }
-
-    function restartCarouselTimer() {
-      clearInterval(carouselTimer);
-      carouselTimer = setInterval(() => moveCarousel(1, true), 4000);
-    }
-
-    carouselPrev.addEventListener("click", () => {
-      moveCarousel(-1);
-      restartCarouselTimer();
-    });
-    carouselNext.addEventListener("click", () => {
-      moveCarousel(1);
-      restartCarouselTimer();
-    });
-    carouselTrack.addEventListener("scroll", updateCarouselButtons);
-    window.addEventListener("resize", updateCarouselButtons);
-    updateCarouselButtons();
-    restartCarouselTimer();
-  </script>
+  <script src="app.js"></script>
 </body>
 
 </html>
