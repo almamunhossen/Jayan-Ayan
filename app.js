@@ -9,6 +9,32 @@ const menuClose = document.querySelector(".menu-close");
 const menuOverlay = document.querySelector(".menu-overlay");
 const mobileMenu = document.querySelector(".mobile-menu");
 const mobileMenuLinks = [...document.querySelectorAll(".mobile-menu-link")];
+const menuLinks = [...document.querySelectorAll(".menu-link, .mobile-menu-link")];
+
+function setActiveMenu(id) {
+    menuLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+function updateActiveMenu() {
+    const sections = ["home", "moments", "super-gallery", "gallery", "footer"]
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+    const marker = window.scrollY + window.innerHeight * .35;
+    let activeId = sections[0]?.id;
+
+    sections.forEach(section => {
+        if (section.offsetTop <= marker) activeId = section.id;
+    });
+    setActiveMenu(activeId);
+}
 
 function setMobileMenu(open) {
     document.body.classList.toggle("menu-open", open);
@@ -29,6 +55,9 @@ document.addEventListener("keydown", event => {
         setMobileMenu(false);
     }
 });
+window.addEventListener("scroll", updateActiveMenu, { passive: true });
+window.addEventListener("resize", updateActiveMenu);
+updateActiveMenu();
 
 function toBengaliNumber(number) {
     return String(number).replace(/\d/g, digit => "০১২৩৪৫৬৭৮৯"[digit]);
