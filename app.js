@@ -177,6 +177,7 @@ const translations = {
         closePhoto: "ছবি বন্ধ করুন",
         openPhoto: "বড় করে দেখুন",
         footerAlt: "জায়ান ও আয়ান - ভাইয়ের বন্ধন, সাহসের শক্তি, আজার স্বপ্নের উড়ান",
+        footerQuote: "ভাইয়ের বন্ধন,<br>সাহসের শক্তি,<br>আর স্বপ্নের ডানায় উড়ে চলা!",
         footerText: "জায়ান ও আয়ান • আমাদের ছোট্ট সুপারহিরো জগৎ",
         languageButton: "English",
         languageButtonAria: "English ভাষায় দেখুন",
@@ -228,6 +229,7 @@ const translations = {
         closePhoto: "Close photo",
         openPhoto: "View larger",
         footerAlt: "Jayan and Ayan - brotherly bond, courage, and dreams",
+        footerQuote: "Brotherly bond,<br>strength of courage,<br>fly on the wings of dreams!",
         footerText: "Jayan & Ayan • Our little superhero world",
         languageButton: "বাংলা",
         languageButtonAria: "বাংলা ভাষায় দেখুন",
@@ -423,6 +425,10 @@ function applyLanguage() {
     document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
         if (copy[key]) element.textContent = copy[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(element => {
+        const key = element.dataset.i18nHtml;
+        if (copy[key]) element.innerHTML = copy[key];
     });
     document.querySelectorAll("[data-i18n-aria]").forEach(element => {
         const key = element.dataset.i18nAria;

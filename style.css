@@ -718,13 +718,55 @@
       border-top: 1px solid #ffffff18
     }
 
+    .footer-visual {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto 20px
+    }
+
     .footer-image {
       display: block;
       width: 100%;
-      max-width: 1120px;
-      margin: 0 auto 20px;
       border-radius: 20px;
       box-shadow: 0 14px 38px #0008
+    }
+
+    .footer-quote {
+      position: absolute;
+      top: 48%;
+      right: clamp(24px, 5.5%, 76px);
+      width: min(46%, 455px);
+      margin: 0;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: clamp(18px, 2.7vw, 32px);
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: .2px;
+      text-align: right;
+      text-shadow: 0 3px 14px #000c
+    }
+
+    .footer-quote::before,
+    .footer-quote::after {
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.45em;
+      line-height: 1;
+      text-shadow: 0 3px 12px #000b
+    }
+
+    .footer-quote::before {
+      content: "“";
+      top: -7px;
+      left: -46px
+    }
+
+    .footer-quote::after {
+      content: "”";
+      right: -46px;
+      bottom: -8px
     }
 
     /* =========================
@@ -838,6 +880,23 @@
 
       .values {
         grid-template-columns: 1fr
+      }
+
+      .footer-quote {
+        right: 16px;
+        width: 50%;
+        font-size: clamp(13px, 4vw, 18px);
+        line-height: 1.18
+      }
+
+      .footer-quote::before {
+        top: -5px;
+        left: -22px
+      }
+
+      .footer-quote::after {
+        right: -22px;
+        bottom: -5px
       }
 
       .topbar {
