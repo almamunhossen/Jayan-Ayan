@@ -1,3 +1,74 @@
+const galleryCards = [...document.querySelectorAll("#gallery .person")];
+const galleryPagination = document.querySelector(".gallery-pagination");
+const galleryPageStatus = document.querySelector(".gallery-page-status");
+const galleryPostsPerPage = 4;
+let galleryPageButtons = [];
+
+const menuToggle = document.querySelector(".menu-toggle");
+const menuClose = document.querySelector(".menu-close");
+const menuOverlay = document.querySelector(".menu-overlay");
+const mobileMenu = document.querySelector(".mobile-menu");
+const mobileMenuLinks = [...document.querySelectorAll(".mobile-menu-link")];
+
+function setMobileMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+        mobileMenu.querySelector(".menu-close").focus();
+    } else {
+        menuToggle.focus();
+    }
+}
+
+menuToggle.addEventListener("click", () => setMobileMenu(true));
+menuClose.addEventListener("click", () => setMobileMenu(false));
+menuOverlay.addEventListener("click", () => setMobileMenu(false));
+mobileMenuLinks.forEach(link => link.addEventListener("click", () => setMobileMenu(false)));
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
+        setMobileMenu(false);
+    }
+});
+
+function toBengaliNumber(number) {
+    return String(number).replace(/\d/g, digit => "০১২৩৪৫৬৭৮৯"[digit]);
+}
+
+function createGalleryPageButtons() {
+    const pageCount = Math.ceil(galleryCards.length / galleryPostsPerPage);
+    galleryPageButtons = Array.from({ length: pageCount }, (_, index) => {
+        const page = index + 1;
+        const button = document.createElement("button");
+        button.className = "gallery-page";
+        button.type = "button";
+        button.dataset.page = page;
+        button.textContent = toBengaliNumber(page);
+        button.addEventListener("click", () => showGalleryPage(page));
+        galleryPagination.insertBefore(button, galleryPageStatus);
+        return button;
+    });
+}
+
+function showGalleryPage(page) {
+    const pageIndex = Number(page) - 1;
+    galleryCards.forEach((card, index) => {
+        card.hidden = Math.floor(index / galleryPostsPerPage) !== pageIndex;
+    });
+    galleryPageButtons.forEach((button, index) => {
+        const isActive = index === pageIndex;
+        button.classList.toggle("active", isActive);
+        if (isActive) {
+            button.setAttribute("aria-current", "page");
+        } else {
+            button.removeAttribute("aria-current");
+        }
+    });
+    galleryPageStatus.textContent = `পৃষ্ঠা ${page} / ${galleryPageButtons.length}`;
+}
+
+createGalleryPageButtons();
+showGalleryPage(1);
+
 const galleryPhotos = [...document.querySelectorAll("#gallery .person img")];
     const galleryLightbox = document.querySelector("#gallery-lightbox");
     const galleryLightboxImage = galleryLightbox.querySelector(".lightbox-image");

@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b1c">
+  <meta name="description" content="জায়ান ও আয়ান — দুই ভাইয়ের সাহস, বন্ধন ও সুপারহিরো অভিযানের গল্প।">
   <title>জায়ান ও আয়ান | সুপারহিরো ব্রাদার্স</title>
   <style>
     :root {
@@ -12,7 +13,9 @@
       --panel: #141a35;
       --gold: #ffd76b;
       --ice: #8deaff;
-      --white: #f7f8ff
+      --white: #f7f8ff;
+      --muted: #bfcbed;
+      --line: #ffffff24
     }
 
     * {
@@ -20,19 +23,78 @@
     }
 
     html {
-      scroll-behavior: smooth
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px
     }
 
     body {
       margin: 0;
-      background: var(--night);
+      background:
+        radial-gradient(circle at 10% 8%, #23406b33, transparent 28%),
+        radial-gradient(circle at 90% 40%, #5b2c6433, transparent 30%),
+        var(--night);
       color: var(--white);
-      font-family: system-ui, "Noto Sans Bengali", sans-serif
+      font-family: system-ui, "Noto Sans Bengali", sans-serif;
+      line-height: 1.65
+    }
+
+    main {
+      display: flex;
+      flex-direction: column
+    }
+
+    #home {
+      order: 0
+    }
+
+    #moments {
+      order: 1
+    }
+
+    #super-gallery {
+      order: 2
+    }
+
+    #gallery {
+      order: 3
     }
 
     a {
       color: inherit;
       text-decoration: none
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--ice);
+      outline-offset: 3px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      transform: translateY(-160%);
+      border-radius: 10px;
+      background: var(--gold);
+      color: #171329;
+      font-weight: 900;
+      transition: transform .2s ease
+    }
+
+    .skip-link:focus {
+      transform: translateY(0)
     }
 
     .topbar {
@@ -45,13 +107,43 @@
       padding: 15px clamp(16px, 5vw, 64px);
       background: #0b1026d9;
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid #ffffff20
+      border-bottom: 1px solid #ffffff20;
+      box-shadow: 0 8px 30px #0004
     }
 
     .logo {
       font-size: clamp(20px, 4vw, 29px);
       font-weight: 900;
       color: var(--gold)
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .menu-link {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: #dbe5ff;
+      font-size: 15px;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: color .2s ease, background .2s ease, transform .2s ease
+    }
+
+    .menu-link:hover,
+    .menu-link:focus-visible {
+      background: #ffffff12;
+      color: var(--gold);
+      transform: translateY(-1px)
+    }
+
+    .menu-toggle,
+    .mobile-menu,
+    .menu-overlay {
+      display: none
     }
 
     .navlink {
@@ -95,6 +187,7 @@
     .hero {
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       padding: clamp(26px, 5vw, 58px) 16px 48px;
       text-align: center;
       background: radial-gradient(ellipse at 15% 30%, #713b1e88, transparent 42%), radial-gradient(ellipse at 85% 25%, #075c9c88, transparent 45%), linear-gradient(140deg, #11152e, #080b1c)
@@ -104,7 +197,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(transparent, #090b1c88);
+      background:
+        linear-gradient(180deg, transparent 55%, #090b1ce6),
+        radial-gradient(circle at 50% 30%, transparent 35%, #05081755);
       pointer-events: none
     }
 
@@ -119,7 +214,8 @@
       padding: 8px 16px;
       border: 1px solid #ffffff45;
       border-radius: 99px;
-      background: #ffffff10;
+      background: #ffffff12;
+      backdrop-filter: blur(8px);
       color: #e5edff;
       font-size: 14px
     }
@@ -128,7 +224,10 @@
       margin: 17px 0 8px;
       font-size: clamp(38px, 8vw, 76px);
       line-height: 1.14;
-      color: var(--gold);
+      background: linear-gradient(110deg, #fff1b3, var(--gold) 55%, #ffad4d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
       text-shadow: 0 5px 28px #ff9e3666
     }
 
@@ -233,13 +332,21 @@
       background: linear-gradient(100deg, #ffc34d, #fff0a3);
       color: #171329;
       font-weight: 900;
-      box-shadow: 0 9px 28px #ffbb3c35
+      box-shadow: 0 9px 28px #ffbb3c35;
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .action:hover,
+    .action:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px #ffbb3c55
     }
 
     section {
       max-width: 1120px;
       margin: auto;
-      padding: 58px 18px
+      padding: 58px 18px;
+      scroll-margin-top: 86px
     }
 
     .heading {
@@ -247,6 +354,16 @@
       margin: 0 0 10px;
       font-size: clamp(29px, 5vw, 43px);
       color: var(--gold)
+    }
+
+    .heading::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 3px;
+      margin: 12px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent)
     }
 
     .description {
@@ -267,7 +384,14 @@
       border: 1px solid #ffffff24;
       border-radius: 22px;
       padding: 11px;
-      box-shadow: 0 15px 38px #0006
+      box-shadow: 0 15px 38px #0006;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease
+    }
+
+    .person:hover {
+      transform: translateY(-5px);
+      border-color: #ffd76b55;
+      box-shadow: 0 22px 50px #0008
     }
 
     .person img {
@@ -302,6 +426,53 @@
       margin: 0 0 8px;
       text-align: center;
       color: #cbd6f3
+    }
+
+    .gallery-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px
+    }
+
+    .gallery-page,
+    .gallery-page-status {
+      min-width: 42px;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid #ffffff35;
+      border-radius: 999px;
+      background: #ffffff0d;
+      color: #e5eaff;
+      font: inherit;
+      font-weight: 800
+    }
+
+    .gallery-page {
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease
+    }
+
+    .gallery-page:hover {
+      transform: translateY(-2px);
+      background: #ffffff18
+    }
+
+    .gallery-page.active {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #171329
+    }
+
+    .gallery-page-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 98px;
+      border: 0;
+      background: transparent;
+      color: #bfcbed
     }
 
     .feature {
@@ -352,7 +523,13 @@
       padding: 20px 10px;
       border-radius: 18px;
       background: #ffffff0c;
-      border: 1px solid #ffffff20
+      border: 1px solid #ffffff20;
+      transition: transform .25s ease, border-color .25s ease
+    }
+
+    .value:hover {
+      transform: translateY(-4px);
+      border-color: #8deaff55
     }
 
     .value strong {
@@ -440,7 +617,13 @@
       border-radius: 24px;
       background: #11172e;
       box-shadow: 0 12px 30px #0009;
-      scroll-snap-align: start
+      scroll-snap-align: start;
+      transition: transform .25s ease, border-color .25s ease
+    }
+
+    .carousel-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold)
     }
 
     .carousel-card img {
@@ -487,8 +670,9 @@
 
     footer {
       text-align: center;
-      padding: 25px 14px 35px;
+      padding: 42px 14px 35px;
       color: #9eadd1;
+      background: linear-gradient(180deg, #0b1026, #070918);
       border-top: 1px solid #ffffff18
     }
 
@@ -609,7 +793,121 @@
       }
 
       .topbar {
-        padding: 13px 15px
+        align-items: center;
+        flex-direction: row;
+        padding: 12px 15px
+      }
+
+      .menu {
+        display: none
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid #ffffff35;
+        border-radius: 12px;
+        background: #ffffff10;
+        color: #fff;
+        font-size: 27px;
+        cursor: pointer
+      }
+
+      .menu-overlay {
+        position: fixed;
+        z-index: 8;
+        inset: 0;
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        background: #02040b99;
+        backdrop-filter: blur(3px);
+        transition: opacity .25s ease, visibility .25s ease
+      }
+
+      .mobile-menu {
+        position: fixed;
+        z-index: 9;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        flex-direction: column;
+        width: min(88vw, 360px);
+        padding: 18px 20px 28px;
+        transform: translateX(100%);
+        overflow-y: auto;
+        background: #0a0d1f;
+        border-left: 1px solid #ffffff20;
+        box-shadow: -18px 0 50px #0009;
+        transition: transform .28s ease
+      }
+
+      body.menu-open {
+        overflow: hidden
+      }
+
+      body.menu-open .menu-overlay {
+        visibility: visible;
+        opacity: 1
+      }
+
+      body.menu-open .mobile-menu {
+        transform: translateX(0)
+      }
+
+      .mobile-menu-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px
+      }
+
+      .mobile-menu-title {
+        color: var(--gold);
+        font-size: 20px;
+        font-weight: 900
+      }
+
+      .menu-close {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid #ffffff35;
+        border-radius: 50%;
+        background: #ffffff10;
+        color: #fff;
+        font-size: 27px;
+        cursor: pointer
+      }
+
+      .mobile-menu-links {
+        display: flex;
+        flex-direction: column
+      }
+
+      .mobile-menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 4px;
+        border-bottom: 1px solid #ffffff12;
+        color: #edf2ff;
+        font-size: 18px;
+        font-weight: 800
+      }
+
+      .mobile-menu-link:hover,
+      .mobile-menu-link:focus-visible {
+        color: var(--gold)
+      }
+
+      .mobile-menu-link[hidden] {
+        display: none
       }
 
       .hero-slide-arrow {
@@ -653,20 +951,35 @@
 </head>
 
 <body>
-  <nav class="topbar">
-    <div class="logo">★ জায়ান ও আয়ান</div>
-    <a class="navlink" href="#gallery">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-        <circle cx="9" cy="9" r="2"></circle>
-        <path d="m21 15-5-5L5 21"></path>
-      </svg>
-      <span>ছবির গ্যালারি</span>
-    </a>
+  <a class="skip-link" href="#main-content">মূল বিষয়ে যান</a>
+  <nav class="topbar" aria-label="প্রধান মেনু">
+    <a class="logo" href="#home">★ জায়ান ও আয়ান</a>
+    <div class="menu">
+      <a class="menu-link" href="#home">হোম</a>
+      <a class="menu-link" href="#moments">পরিচয়</a>
+      <a class="menu-link" href="#super-gallery">ছবির গ্যালারি</a>
+      <a class="menu-link" href="#footer">ফুটার</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="মেনু খুলুন" aria-expanded="false"
+      aria-controls="mobile-menu">☰</button>
   </nav>
 
-  <header class="hero">
+  <div class="menu-overlay" aria-hidden="true"></div>
+  <aside class="mobile-menu" id="mobile-menu" aria-label="মোবাইল মেনু">
+    <div class="mobile-menu-head">
+      <span class="mobile-menu-title">মেনু</span>
+      <button class="menu-close" type="button" aria-label="মেনু বন্ধ করুন">×</button>
+    </div>
+    <div class="mobile-menu-links">
+      <a class="mobile-menu-link" href="#home">হোম</a>
+      <a class="mobile-menu-link" href="#moments">পরিচয়</a>
+      <a class="mobile-menu-link" href="#super-gallery">ছবির গ্যালারি</a>
+      <a class="mobile-menu-link" href="#footer">ফুটার</a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+  <header class="hero" id="home">
     <div class="hero-inner">
       <span class="tag">দুই ভাই • এক সুপারহিরো দল</span>
       <h1>জায়ান ও আয়ান</h1>
@@ -691,7 +1004,7 @@
   </header>
 
   <section id="gallery">
-    <h2 class="heading">আমাদের পরিচয়</h2>
+    <h2 class="heading">ছবির গ্যালারি</h2>
     <p class="description">দুই ভাইয়ের দুটি আলাদা পরিচয়, কিন্তু বন্ধন একটাই।</p>
     <div class="people">
       <article class="person">
@@ -715,10 +1028,31 @@
         <h3>জায়ান আয়ান</h3>
         <p>সুপারহিরো</p>
       </article>
+      <article class="person">
+        <img src="./images/carousel-img/jayan-ayan-1.jpg"
+          alt="জায়ান ও আয়ানের আগুন ও বিদ্যুতের ছবি">
+        <h3>আগুন ও বিদ্যুৎ</h3>
+        <p>দুই ভাইয়ের শক্তি</p>
+      </article>
+      <article class="person">
+        <img src="./images/carousel-img/jayan-ayan-1.png"
+          alt="জায়ান ও আয়ানের মুষ্টি শক্তি ছবি">
+        <h3>মুষ্টি শক্তি</h3>
+        <p>সাহসের নতুন রূপ</p>
+      </article>
+      <article class="person">
+        <img src="./images/carousel-img/jayan-ayan-3.png"
+          alt="জায়ান ও আয়ানের সুপারহিরো ছবি">
+        <h3>সুপারহিরো দল</h3>
+        <p>একসঙ্গে এগিয়ে চলা</p>
+      </article>
     </div>
+    <nav class="gallery-pagination" aria-label="গ্যালারি পৃষ্ঠা">
+      <span class="gallery-page-status" aria-live="polite">পৃষ্ঠা ১ / ২</span>
+    </nav>
   </section>
 
-  <section>
+  <section id="moments">
     <h2 class="heading">আমাদের সুপারহিরো মুহূর্ত</h2>
     <p class="description">একসঙ্গে থাকলে অভিযান আরও মজার!</p>
     <div class="feature">
@@ -739,7 +1073,7 @@
     <div class="quote">“দুই ভাই, এক হৃদয়, অসীম স্বপ্ন!”</div>
   </section>
 
-  <section class="carousel-section" aria-labelledby="carousel-title">
+  <section class="carousel-section" id="super-gallery" aria-labelledby="carousel-title">
     <h2 class="carousel-title" id="carousel-title">আমাদের সুপারহিরো মুহূর্ত</h2>
     <div class="carousel-shell">
       <button class="carousel-arrow prev" type="button" aria-label="আগের ছবি">‹</button>
@@ -760,9 +1094,15 @@
           <img src="./images/carousel-img/jayan-ayan.png"
             alt="জায়ান ও আয়ান হাসি মুখে">
         </figure>
+         <figure class="carousel-card">
+          <img src="./images/carousel-img/j+a.png"
+            alt="জায়ান ও আয়ান হাসি মুখে">
+        </figure>
       <button class="carousel-arrow next" type="button" aria-label="পরের ছবি">›</button>
     </div>
   </section>
+
+  </main>
 
   <dialog class="lightbox" id="gallery-lightbox" aria-label="ছবির গ্যালারি">
     <div class="lightbox-content">
@@ -774,7 +1114,7 @@
     </div>
   </dialog>
 
-  <footer>
+  <footer id="footer">
     <img class="footer-image" src="./images/footer-image-brothers.png"
       alt="জায়ান ও আয়ান - ভাইয়ের বন্ধন, সাহসের শক্তি, আজার স্বপ্নের উড়ান">
     জায়ান ও আয়ান • আমাদের ছোট্ট সুপারহিরো জগৎ
