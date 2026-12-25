@@ -1,3 +1,6 @@
+    /* =========================
+       1. Design tokens and reset
+       ========================= */
     :root {
       --night: #090b1c;
       --panel: #141a35;
@@ -71,6 +74,9 @@
       display: none !important
     }
 
+    /* =========================
+       2. Header and navigation
+       ========================= */
     .skip-link {
       position: fixed;
       z-index: 20;
@@ -138,6 +144,26 @@
       box-shadow: inset 0 0 0 1px #ffd76b55
     }
 
+    .language-toggle {
+      min-width: 74px;
+      padding: 8px 12px;
+      border: 1px solid #ffd76b55;
+      border-radius: 999px;
+      background: #ffd76b12;
+      color: var(--gold);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease
+    }
+
+    .language-toggle:hover,
+    .language-toggle:focus-visible {
+      background: #ffd76b25;
+      transform: translateY(-1px)
+    }
+
     .menu-toggle,
     .mobile-menu,
     .menu-overlay {
@@ -182,6 +208,9 @@
       outline-offset: 3px
     }
 
+    /* =========================
+       3. Hero slider
+       ========================= */
     .hero {
       position: relative;
       overflow: hidden;
@@ -340,6 +369,9 @@
       box-shadow: 0 14px 34px #ffbb3c55
     }
 
+    /* =========================
+       4. Shared section styles
+       ========================= */
     section {
       max-width: 1120px;
       margin: auto;
@@ -371,6 +403,9 @@
       font-size: 17px
     }
 
+    /* =========================
+       5. Gallery and pagination
+       ========================= */
     .people {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -473,6 +508,9 @@
       color: #bfcbed
     }
 
+    /* =========================
+       6. Moments and values
+       ========================= */
     .feature {
       display: grid;
       grid-template-columns: 1.15fr .85fr;
@@ -554,6 +592,9 @@
       color: #fff0b2
     }
 
+    /* =========================
+       7. Superhero carousel
+       ========================= */
     .carousel-section {
       max-width: none;
       padding: 54px 16px 68px;
@@ -666,6 +707,9 @@
       right: -74px
     }
 
+    /* =========================
+       8. Footer
+       ========================= */
     footer {
       text-align: center;
       padding: 42px 14px 35px;
@@ -683,6 +727,9 @@
       box-shadow: 0 14px 38px #0008
     }
 
+    /* =========================
+       9. Gallery lightbox
+       ========================= */
     .lightbox {
       width: min(92vw, 980px);
       max-width: none;
@@ -777,6 +824,9 @@
       color: #101322
     }
 
+    /* =========================
+       10. Responsive layout
+       ========================= */
     @media(max-width:650px) {
       .people {
         grid-template-columns: 1fr
@@ -794,6 +844,13 @@
         align-items: center;
         flex-direction: row;
         padding: 12px 15px
+      }
+
+      .language-toggle {
+        margin-left: auto;
+        margin-right: 8px;
+        min-width: 68px;
+        padding: 7px 10px
       }
 
       .menu {
