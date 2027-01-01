@@ -42,6 +42,24 @@ const galleryImages = [
         descriptionEn: "Islamic strength"
     },
     {
+        src: "./images/gallery/ayat.png",
+        alt: "আয়াত অ্যাকশন ছবি",
+        altEn: "Jayan and Ayan action photo",
+        title: "আয়াত হোসেন",
+        titleEn: "Ayat Hossen",
+        description: "সাহসী ছোট বোন",
+        descriptionEn: "Brave Little Sister"
+    },
+       {
+        src: "./images/gallery/napiz.png",
+        alt: "নাফিজ অ্যাকশন ছবি",
+        altEn: "Jayan and Ayan action photo",
+        title: "নাফিজ হোসেন",
+        titleEn: "Napiz",
+        description: "সাহসী নাফিজ মামা",
+        descriptionEn: "Brave Napiz Uncle"
+    },
+    {
         src: "./images/gallery/acton-jayan-ayan.png",
         alt: "জায়ান ও আয়ানের অ্যাকশন ছবি",
         altEn: "Jayan and Ayan action photo",
