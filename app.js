@@ -56,8 +56,8 @@ const galleryImages = [
         altEn: "Jayan and Ayan action photo",
         title: "নাফিজ হোসেন",
         titleEn: "Napiz",
-        description: "সাহসী নাফিজ মামা",
-        descriptionEn: "Brave Napiz Uncle"
+        description: "অ্যাকশন নাফিজ মামা",
+        descriptionEn: "Action Napiz Uncle"
     },
     {
         src: "./images/gallery/acton-jayan-ayan.png",
