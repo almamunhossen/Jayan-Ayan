@@ -42,7 +42,7 @@ const galleryImages = [
         descriptionEn: "Islamic strength"
     },
     {
-        src: "./images/gallery/ayat.png",
+        src: "./images/gallery/Ayat.png",
         alt: "আয়াত অ্যাকশন ছবি",
         altEn: "Jayan and Ayan action photo",
         title: "আয়াত হোসেন",
